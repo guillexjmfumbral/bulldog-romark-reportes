@@ -42,14 +42,14 @@ async function makeReport(){
     if(y) pdf.addPage();
     if(logoImage){
       const s=Math.min(40/logoImage.w,19/logoImage.h);
-      pdf.addImage(logoImage.url,'PNG',width-m-logoImage.w*s,12,logoImage.w*s,logoImage.h*s,'bulldog');
+      pdf.addImage(logoImage.url,'PNG',(width-logoImage.w*s)/2,10,logoImage.w*s,logoImage.h*s,'bulldog');
     }
-    font(17,true);pdf.text('Bulldog Maintenance Co.',m,20);
-    label('ROMARK LOGISTICS',m,26);
-    label('REPORTE DE INCIDENCIA / INCIDENT REPORT',m,33);
-    divider(39);
-    label('INCIDENCIA / INCIDENT '+caseNo+(continued?'  ·  CONTINUACIÓN / CONTINUED':''),m,47);
-    y=56;
+    font(17,true);pdf.text('Bulldog Maintenance Co.',width/2,35,{align:'center'});
+    font(9,true,muted);pdf.text('ROMARK LOGISTICS',width/2,40,{align:'center'});
+    pdf.text('REPORTE DE INCIDENCIA / INCIDENT REPORT',width/2,45,{align:'center'});
+    divider(49);
+    label('INCIDENCIA / INCIDENT '+caseNo+(continued?'  ·  CONTINUACIÓN / CONTINUED':''),m,56);
+    y=64;
   };
   const ensure=(amount)=>{if(y+amount>bottom) start(true)};
   const wrap=(v,w)=>pdf.splitTextToSize(v||'—',w);
